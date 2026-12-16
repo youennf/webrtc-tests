@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>WebCodecs WebM decode, rendered via VideoTrackGenerator</title>
+<script>document.write(`<link rel="stylesheet" href="webm-webcodecs.css?v=${Date.now()}">`);</script>
+</head>
+<body>
+<h1>HDR video decoded with WebCodecs</h1>
+<p class="details">A dedicated worker fetches and demuxes the WebM, decodes it with <code>VideoDecoder</code>, and writes each <code>VideoFrame</code> to a <code>VideoTrackGenerator</code> at its timestamp. The generator's track is transferred to this page and played in a <code>&lt;video&gt;</code>. Use the menus above the video to change the decoder's <code>VideoDecoderConfig.colorSpace</code> or the video's <code>dynamic-range-limit</code>. Side-by-side version: <a href="webm-hdr-vs-sdr.html">webm-hdr-vs-sdr.html</a>.</p>
+<div id="controls"></div>
+<div id="status"></div>
+<div id="panels" class="single"></div>
+<pre id="info" class="details"></pre>
+<pre id="log" class="details"></pre>
+<script>document.write(`<script src="webm-webcodecs-page.js?v=${Date.now()}"><\/script>`);</script>
+<script>
+setupWebMVideoTrackGeneratorPage({ panels: [ { name: 'Video', colorSpaceMode: 'container', dynamicRangeLimit: 'no-limit' } ] });
+</script>
+</body>
+</html>
